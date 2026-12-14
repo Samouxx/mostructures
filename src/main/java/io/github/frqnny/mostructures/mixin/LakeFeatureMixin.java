@@ -31,7 +31,7 @@ public class LakeFeatureMixin {
 
         for (Holder<Structure> entry : registry.getTagOrEmpty(Structures.NO_LAKES)) {
             StructureStart startForFeature = structureAccessor.getStartForStructure(entry.value(), chunk);
-            if (startForFeature != null && startForFeature.isValid()) {
+            if (startForFeature != null && !startForFeature.getPieces().isEmpty()) {
                 info.setReturnValue(false);
                 return;
             }
